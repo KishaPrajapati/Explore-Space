@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universe Exploration</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: white;
+        }
+        .back-button {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+        }
+        .left-section {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .right-section {
+            flex: 1;
+            background: #1a1a1a;
+            padding: 40px;
+            border-top-left-radius: 40px;
+            border-bottom-left-radius: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .description {
+            font-size: 1.2rem;
+        }
+        .explore-space {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: auto; /* Moves it above images */
+            text-align: center;
+            padding: 10px 0;
+        }
+        .img-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .img-box {
+            width: 32%;
+            text-align: center;
+        }
+        .img-box img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .arrow-container {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            bottom: 20px;
+            width: 80%;
+            left: 60px;
+            right: 30px;
+        }
+        .arrow {
+            cursor: pointer;
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 15px;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .arrow:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <a href="home.html" class="back-button">⬅ Back</a>
+    <div class="container">
+        <div class="left-section" id="left-section" style="background-image: url('media/galaxy.jpg');">
+            <h1 class="title" id="title">Galaxy</h1>
+            <div class="arrow-container">
+                <div class="arrow" onclick="prevSection()">&#60;</div>
+                <div class="arrow" onclick="nextSection()">&#62;</div>
+            </div>
+        </div>
+        <div class="right-section">
+            <p class="description" id="description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Magni itaque labore nemo in dolores? Recusandae numquam amet id, neque officiis aliquam pariatur, blanditiis quo facere eaque, dolore exercitationem ut dolorem.</p>
+            <h3 class="explore-space">Explore Space</h3>
+            <div class="img-container" id="image-container"></div>
+        </div>
+    </div>
+    <script>
+        class CircularQueue {
+            constructor(items) {
+                this.items = items;
+                this.front = 0;
+            }
+    
+            next() {
+                this.front = (this.front + 1) % this.items.length;
+                return this.items[this.front];
+            }
+    
+            prev() {
+                this.front = (this.front - 1 + this.items.length) % this.items.length;
+                return this.items[this.front];
+            }
+    
+            current() {
+                return this.items[this.front];
+            }
+        }
+    
+        const sectionQueue = new CircularQueue([
+            {title: "Galaxy", image: "media/galaxy.jpg", description: "Explore the vast and mysterious galaxies.", images: [
+                {src: "media/galaxy1.jpg", name: "Andromeda"},
+                {src: "media/ll.jpg", name: "Milky Way"},
+                {src: "media/sfo.jpg", name: "Whirlpool Galaxy"}
+            ]},
+            {title: "Stars", image: "media/stars.jpg", description: "Discover the burning giants of the cosmos.", images: [
+                {src: "media/galaxy1.jpg", name: "Sun"},
+                {src: "media/ll.jpg", name: "Betelgeuse"},
+                {src: "media/sfo.jpg", name: "Sirius"}
+            ]},
+            {title: "Nebula", image: "media/nebula.jpg", description: "Witness the beauty of stellar nurseries.", images: [
+                {src: "media/galaxy1.jpg", name: "Orion Nebula"},
+                {src: "media/ll.jpg", name: "Eagle Nebula"},
+                {src: "media/sfo.jpg", name: "Crab Nebula"}
+            ]},
+            {title: "Black Holes", image: "media/blackhole.jpg", description: "Dive into the mysterious voids of space.", images: [
+                {src: "media/galaxy1.jpg", name: "Cygnus X-1"},
+                {src: "media/ll.jpg", name: "Sagittarius A*"},
+                {src: "media/sfo.jpg", name: "M87 Black Hole"}
+            ]}
+        ]);
+    
+        function updateSection() {
+            const sectionData = sectionQueue.current();
+            document.getElementById('left-section').style.backgroundImage = `url(${sectionData.image})`;
+            document.getElementById('title').innerText = sectionData.title;
+            document.getElementById('description').innerText = sectionData.description;
+            
+            const imageContainer = document.getElementById('image-container');
+            imageContainer.innerHTML = '';
+            sectionData.images.forEach(img => {
+                let div = document.createElement('div'); // Create a div element
+                div.classList.add('img-box'); // Assign class for styling
+                div.innerHTML = `<img src="${img.src}" alt="${img.name}"><p>${img.name}</p>`;  // Set the image and name inside the div
+                imageContainer.appendChild(div); // Append to containe
+            });
+        }
+    
+        function nextSection() {
+            sectionQueue.next();
+            updateSection();
+        }
+    
+        function prevSection() {
+            sectionQueue.prev();
+            updateSection();
+        }
+    
+        updateSection();
+    </script>
+    
+</body>
+</html>

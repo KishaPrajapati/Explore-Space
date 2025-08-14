@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pluto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+        /* Background */
+        body {
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            background: radial-gradient(circle, #1a1a2e, black);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Centered Planet */
+        .planet-container {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Rotating Pluto */
+        .planet-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0px 0px 30px rgba(173, 216, 230, 0.8);
+            animation: rotatePlanet 10s linear infinite;
+        }
+
+        @keyframes rotatePlanet {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Circular Info Boxes */
+        .info {
+            position: absolute;
+            width: 250px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            font-size: 1rem;
+            border-left: 3px solid rgba(173, 216, 230, 0.8);
+        }
+
+        /* Positioning Info Around Pluto */
+        #info1 { top: 10%; left: 25%; } /* Top-Left */
+        #info2 { top: 20%; right: 10%; } /* Top-Right */
+        #info3 { bottom: 20%; left: 10%; } /* Bottom-Left */
+        #info4 { bottom: 10%; right: 25%; } /* Bottom-Right */
+
+        /* When info appears */
+        .info.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .back-button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Rotating Pluto -->
+    <div class="planet-container">
+        <img src="media/pluto1.png" alt="Pluto" class="planet-img">
+    </div>
+
+    <!-- Pluto Info (Initially Hidden) -->
+    <div id="info1" class="info">🌍 Pluto was reclassified as a dwarf planet in 2006.</div>
+    <div id="info2" class="info">🌓 Pluto has five known moons, with Charon being the largest.</div>
+    <div id="info3" class="info">❄️ Pluto's surface is covered with nitrogen, methane, and carbon monoxide ice.</div>
+    <div id="info4" class="info">🚀 NASA’s New Horizons spacecraft flew by Pluto in 2015, capturing detailed images.</div>
+
+    <!-- Back Button -->
+    <a href="m.html" class="back-button">Back to Home</a>
+
+    <!-- JavaScript for Smooth Info Appearance -->
+    <script>
+        function showInfo() {
+            let infoElements = document.querySelectorAll(".info");
+            infoElements.forEach((info, index) => {
+                setTimeout(() => {
+                    info.classList.add("show");
+                }, (index + 1) * 2000); // 2 seconds delay per info
+            });
+        }
+
+        window.onload = showInfo;
+    </script>
+
+</body>
+</html>

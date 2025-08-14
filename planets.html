@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Showcase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Starry Background */
+        body {
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5%;
+            background: radial-gradient(circle, #060b23, black);
+            transition: background-color 1s ease-in-out;
+            position: relative;
+        }
+
+        /* Back Button */
+        .back-to-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease-in-out;
+            z-index: 1000; /* Ensure it's above other elements */
+        }
+
+        .back-to-home:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Stars */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            z-index: -1;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.8; }
+        }
+
+        /* Text section */
+        .text-section {
+            max-width: 100%;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* Planet Container */
+        .planet-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Planet Styling */
+        .planet {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .planet img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+        }
+
+        .planet:hover img {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+        }
+
+        .blurred {
+            filter: blur(8px) brightness(0.7);
+            opacity: 0.5;
+        }
+
+        /* Glowing Effect on Main Planet */
+        .main-planet {
+            width: 240px;
+            height: 240px;
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+            opacity: 1;
+            animation: glowEffect 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes glowEffect {
+            0% {
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 35px rgba(255, 255, 255, 1));
+            }
+        }
+
+        /* Rotation Effect for Main Planet */
+        .main-planet img {
+            animation: rotatePlanet 10s linear infinite;
+        }
+
+        @keyframes rotatePlanet {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Button Styling */
+        .next-button, .back-button {
+            position: absolute;
+            bottom: 20px;
+            padding: 5px 15px;
+            background: transparent;
+            color: white;
+            font-size: 24px;
+            border: 2px solid white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .next-button {
+            right: 20px;
+        }
+
+        .back-button {
+            left: 20px;
+        }
+
+        .next-button:hover, .back-button:hover {
+            transform: scale(1.1);
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .know-more-button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .know-more-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: white;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .planet-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding-top: 50px;
+            }
+
+            .planet {
+                width: 100px;
+                height: 100px;
+            }
+
+            .main-planet {
+                width: 180px;
+                height: 180px;
+            }
+
+            .text-section {
+                margin-bottom: 20px;
+                text-align: center;
+            }
+
+            .title {
+                font-size: 3rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .know-more-button {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .planet-container {
+                flex-direction: column;
+                align-items: center;
+                padding-top: 0;
+            }
+
+            .planet {
+                width: 80px;
+                height: 80px;
+            }
+
+            .main-planet {
+                width: 150px;
+                height: 150px;
+            }
+
+            .text-section {
+                margin-bottom: 10px;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .know-more-button {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button at Top-Left -->
+    <a href="home.html" class="back-to-home">⬅ Back</a>
+
+    <div class="text-section">
+        <h1 class="title" id="planet-title">Planet X</h1>
+        <p class="subtitle" id="planet-description">
+            Discover the wonders of Planet X, an uncharted world filled with mystery and awe.
+        </p>
+        <a id="know-more-link" class="know-more-button" href="#">Know More</a>
+    </div>
+    <div class="planet-container">
+        <div class="planet blurred" id="planet1"><img src="media/mars2.png" alt="Mars"></div>
+        <div class="planet blurred" id="planet2"><img src="media/pluto1.png" alt="Pluto"></div>
+        <div class="planet main-planet" id="planet3"><img src="media/earth.png" alt="Earth"></div>
+        <div class="planet blurred" id="planet4"><img src="media/jupitur.png" alt="Jupiter"></div>
+        <div class="planet blurred" id="planet5"><img src="media/moon.png" alt="Moon"></div>
+        <div class="planet blurred" id="planet6"><img src="media/venus.png" alt="Venus"></div>
+        <div class="planet blurred" id="planet7"><img src="media/saturn.png" alt="Saturn"></div>
+        <div class="planet blurred" id="planet8"><img src="media/uranus.png" alt="Uranus"></div>
+    </div>
+    <button class="next-button" onclick="nextPlanet()">&#8594;</button>
+    <button class="back-button" onclick="backPlanet()">&#8592;</button>
+    
+    <script>
+        let planets = [
+            { id: "planet1", name: "Mars", description: "The red planet with a thin atmosphere and huge dust storms.", color: "#4b2e2e" },
+            { id: "planet2", name: "Pluto", description: "A distant icy dwarf planet, once considered the ninth planet.", color: "#2c2c54" },
+            { id: "planet3", name: "Earth", description: "The only known planet to support life, covered with water and land.", color: "#1a1a2e" },
+            { id: "planet4", name: "Jupiter", description: "The largest planet in our solar system, famous for its Great Red Spot.", color: "#3d2e1e" },
+            { id: "planet5", name: "Moon", description: "Earth’s only natural satellite, influencing tides and folklore.", color: "#2b2b2b" },
+            { id: "planet6", name: "Venus", description: "A scorching planet with a thick toxic atmosphere and volcanoes.", color: "#4a2c2c" },
+            { id: "planet7", name: "Saturn", description: "The ringed giant, famous for its massive and complex ring system.", color: "#3b2f2f" },
+            { id: "planet8", name: "Uranus", description: "A sideways planet with a bluish hue due to methane in its atmosphere.", color: "#243b4a" }
+        ];
+
+        let history = [];
+        
+        function updatePlanets() {
+            let curvePattern = [
+                { top: 1, left: 4 },  
+                { top: 22, left: 33 },  
+                { top: 38, left: 61 },  
+                { top: 63, left: 33 },  
+                { top: 81, left: 4 }   
+            ];
+
+            planets.forEach((planetData, index) => {
+                let planet = document.getElementById(planetData.id);
+                
+                if (index < 5) {
+                    planet.style.display = "block";
+                    planet.style.top = curvePattern[index].top + "%";
+                    planet.style.left = curvePattern[index].left + "%";
+
+                    if (index === 2) {
+                        planet.classList.add("main-planet");
+                        planet.classList.remove("blurred");
+                        document.getElementById("planet-title").textContent = planetData.name;
+                        document.getElementById("planet-description").textContent = planetData.description;
+                        document.body.style.backgroundColor = planetData.color;
+
+                        // Update "Know More" link dynamically
+                        document.getElementById("know-more-link").href = planetData.name.toLowerCase() + ".html";
+                    } else {
+                        planet.classList.remove("main-planet");
+                        planet.classList.add("blurred");
+                    }
+                } else {
+                    planet.style.display = "none";
+                }
+            });
+        }
+
+        function nextPlanet() {
+            history.push([...planets]);
+            let last = planets.pop();
+            planets.unshift(last);
+            updatePlanets();
+        }
+
+        function backPlanet() {
+            if (history.length > 0) {
+                planets = history.pop();
+                updatePlanets();
+            } else {
+                alert("No previous planet to go back to.");
+            }
+        }
+
+        updatePlanets();
+    </script>
+</body>
+</html>
